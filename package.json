@@ -1,6 +1,6 @@
 {
   "name": "dali-ocr",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "大梨OCR 离线桌面版（支持 Windows / macOS）",
   "private": true,
   "scripts": {

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>大梨OCR PRO - 极速离线识别与智能排版</title>
+  <title>大梨OCR - 极速离线识别与智能排版</title>
   <link rel="icon" type="image/x-icon" href="./favicon.ico" />
   <style>
     :root {
@@ -816,7 +816,7 @@
     .app-toast.show { opacity: 1; transform: translateY(0); }
 
     /* ========================================================
-       PRO Extensions & Commercial Design System
+       Extensions & Design System
        ======================================================== */
     .nav-section-title {
       font-size: 11px;
@@ -1511,7 +1511,7 @@
         <div class="brand-info">
           <div class="brand-title-row">
             <span class="brand-name">大梨 OCR</span>
-            <span class="brand-badge" id="brandProBadge">PRO</span>
+            <span class="brand-badge" id="brandProBadge" style="background:linear-gradient(135deg,#10b981,#059669);">FREE</span>
           </div>
           <div class="brand-sub" id="brandSubText">极速离线高精识别</div>
         </div>
@@ -1541,7 +1541,7 @@
             <div class="nav-title">表格识别</div>
             <div class="nav-desc">一键导出 Excel / TSV</div>
           </div>
-          <span class="nav-tag" style="background:rgba(245,158,11,0.15);color:#d97706;">PRO</span>
+          <span class="nav-tag" style="background:rgba(16,185,129,0.15);color:#059669;">免费</span>
         </button>
 
         <div class="nav-section-title">增强与处理</div>
@@ -1589,12 +1589,12 @@
           </div>
         </button>
 
-        <div class="nav-section-title">系统与商业</div>
-        <button class="nav-item" data-tab="settings" id="tabNavSettings" title="偏好设置与商业授权">
+        <div class="nav-section-title">系统与偏好</div>
+        <button class="nav-item" data-tab="settings" id="tabNavSettings" title="偏好设置">
           <span class="nav-icon">⚙️</span>
           <div class="nav-meta">
-            <div class="nav-title">偏好与激活</div>
-            <div class="nav-desc">商业授权/全局偏好</div>
+            <div class="nav-title">偏好设置</div>
+            <div class="nav-desc">识别/更新/反馈</div>
           </div>
         </button>
       </nav>
@@ -2214,38 +2214,32 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 7: 偏好设置与商业授权 ==================== -->
+      <!-- ==================== TAB 7: 偏好设置 ==================== -->
       <section class="tab-view" id="viewSettings">
         <div class="view-header">
           <div>
-            <h1 class="view-title">⚙️ 偏好设置与商业授权中心</h1>
-            <p class="view-desc">管理软件全局识别偏好、离线识别配置与设备专属商业授权注册。</p>
+            <h1 class="view-title">⚙️ 偏好设置</h1>
+            <p class="view-desc">管理软件全局识别偏好与离线识别配置，所有功能默认全部开放。</p>
           </div>
         </div>
 
-        <!-- Commercial License Card -->
+        <!-- 开源免费版说明卡片 -->
         <div class="license-card">
           <div class="license-header">
             <div class="row" style="gap: 10px; align-items: center;">
-              <span style="font-size: 16px; font-weight: 700;">💎 商业授权激活状态</span>
-              <span class="license-status-tag trial" id="licenseStatusTag">🟡 免费体验版 (未激活 PRO)</span>
+              <span style="font-size: 16px; font-weight: 700;">🌱 开源免费版</span>
+              <span class="license-status-tag active">全部功能已解锁</span>
             </div>
-            <span id="licenseTypeLabel" style="font-size: 12px; color: var(--text-muted);">普通单图/跨屏快传/历史免费 · 复杂表格与导出需 PRO</span>
+            <span style="font-size: 12px; color: var(--text-muted);">MIT License · 无需激活</span>
           </div>
 
-          <p style="font-size: 13px; color: var(--text-secondary); margin: 0 0 14px; line-height: 1.6;">
-            输入您购买的 16 位 PRO 商业激活码（卡密），即可瞬间解锁无限量表格智能还原、高精批量排版与终身离线商业权益。
+          <p style="font-size: 13px; color: var(--text-secondary); margin: 0 0 12px; line-height: 1.6;">
+            本项目已完全免费开源，不再有激活码、会员等级、机器码绑定或功能限制。表格还原、批量识别、PDF 多页识别、智能文档导出与 AI 助理等全部能力开箱即用，识别过程依旧 100% 在本机离线完成。
           </p>
 
-          <div class="row" style="gap: 10px; align-items: center; flex-wrap: wrap;">
-            <input type="text" id="licenseKeyInput" placeholder="请输入 PRO 激活码 (如: DALI-XXXX-XXXX-XXXX)" style="flex: 1; min-width: 280px; font-family: var(--font-mono); text-transform: uppercase;" />
-            <button type="button" id="licenseActivateBtn" class="primary">🔑 立即激活 PRO</button>
-            <button type="button" id="licenseDeactivateBtn" class="danger" style="display: none;">解除激活</button>
-          </div>
-
-          <div style="margin-top: 14px; display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--text-muted); border-top: 1px solid var(--border-color); padding-top: 10px; flex-wrap: wrap; gap: 8px;">
-            <span>🛡️ 联网激活 · 一码一机 · 换机可自助解绑</span>
-            <a href="https://daliocr.cn/#pricing" target="_blank" style="color: var(--primary); text-decoration: underline; font-weight: 600;">还没有激活码？点击前往官网获取授权 →</a>
+          <div style="margin-top: 12px; display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--text-muted); border-top: 1px solid var(--border-color); padding-top: 10px; flex-wrap: wrap; gap: 8px;">
+            <span>💛 如果这个工具帮到了你，欢迎到仓库点一个 Star，或提交 Issue / PR 一起把它做得更好。</span>
+            <a href="https://github.com/vitasapple/fast-ocr" target="_blank" style="color: var(--primary); text-decoration: underline; font-weight: 600;">前往 GitHub 仓库 →</a>
           </div>
         </div>
 
@@ -2313,7 +2307,7 @@
               <div class="settings-label">
                 <div class="settings-name" style="display: flex; align-items: center; gap: 8px;">
                   <span>大梨 OCR 客户端</span>
-                  <span style="font-family: var(--font-mono); font-weight: 700; color: var(--primary); font-size: 13px;" id="currentVersionLabel">v0.0.1</span>
+                  <span style="font-family: var(--font-mono); font-weight: 700; color: var(--primary); font-size: 13px;" id="currentVersionLabel">v0.1.0</span>
                 </div>
                 <div class="settings-desc">检查并安装大梨 OCR 官方发布的最新版本。</div>
               </div>
@@ -2335,7 +2329,7 @@
           <div class="settings-group" style="margin-bottom: 0;">
             <div class="settings-group-title">💻 版本信息</div>
             <div style="font-size: 12.5px; color: var(--text-secondary); line-height: 1.8; background: rgba(0,0,0,0.02); padding: 14px 18px; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
-              <div>• 软件版本: <b>大梨 OCR PRO 商用桌面版 v0.0.1</b></div>
+              <div>• 软件版本: <b>大梨 OCR 开源免费版 v0.1.0</b></div>
               <div>• 数据安全: <b>100% 本地离线处理，零网络上传，绝对保护商业秘密与隐私</b></div>
             </div>
           </div>
@@ -2354,7 +2348,7 @@
       </div>
       <div class="update-modal-body">
         <h2 class="update-title" id="updateModalTitle">大梨 OCR 有新版本可用</h2>
-        <div class="update-meta" id="updateModalMeta">最新版本: v0.0.2 · 当前版本: v0.0.1</div>
+        <div class="update-meta" id="updateModalMeta">正在检查更新…</div>
         <div class="update-changelog-box" id="updateModalChangelog">...</div>
       </div>
       <div class="update-modal-footer">
@@ -2420,65 +2414,12 @@
 
         <div style="display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--text-muted);margin-top:2px;">
           <input type="checkbox" id="feedbackAttachEnvCheck" checked style="cursor:pointer;" />
-          <label for="feedbackAttachEnvCheck" style="cursor:pointer;user-select:none;">自动附带客户端版本 (v0.0.1) 与当前系统架构信息以辅助排查</label>
+          <label for="feedbackAttachEnvCheck" style="cursor:pointer;user-select:none;">自动附带客户端版本与当前系统架构信息以辅助排查</label>
         </div>
       </div>
       <div class="update-modal-footer">
         <button type="button" id="feedbackCancelBtn" style="font-size: 13px; padding: 7px 16px;">取消</button>
         <button type="button" id="feedbackSubmitBtn" class="primary" style="font-size: 13px; padding: 7px 18px; background: linear-gradient(135deg, #10b981, #059669);">🚀 提交反馈</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- PRO 商业版功能拦截与激活模态弹窗 -->
-  <div class="app-modal-overlay" id="proFeatureModalOverlay">
-    <div class="app-modal-card" style="max-width: 540px;">
-      <div class="update-modal-header" style="background: linear-gradient(135deg, rgba(245, 158, 11, 0.08), rgba(217, 119, 6, 0.05)); border-bottom: 1px solid rgba(245, 158, 11, 0.2);">
-        <div class="update-badge" style="background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; font-weight: 700; box-shadow: 0 2px 8px rgba(245, 158, 11, 0.3);">👑 PRO 商业版专属功能</div>
-        <button type="button" class="update-close-btn" id="proFeatureCloseBtn" aria-label="关闭">×</button>
-      </div>
-      <div class="update-modal-body" style="padding: 18px 22px 14px;">
-        <h2 class="update-title" style="font-size: 16.5px; margin-bottom: 10px; color: var(--text-primary); display: flex; align-items: center; gap: 6px;">
-          <span>解锁复杂表格重构与无损办公导出</span>
-        </h2>
-
-        <!-- 用户指定的醒目标识语 -->
-        <div id="proModalCustomNotice" style="background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: var(--radius-sm); padding: 11px 14px; font-size: 13.5px; font-weight: 600; color: #d97706; margin-bottom: 14px; line-height: 1.6;">
-          📊 方案 A 复杂表格还原与 Excel 无损导出为 PRO 商业版专属功能，请输入激活码或立即获取授权
-        </div>
-
-        <!-- 功能对比与权益说明 -->
-        <div style="font-size: 12.5px; color: var(--text-secondary); line-height: 1.7; background: rgba(0,0,0,0.02); padding: 12px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); margin-bottom: 14px;">
-          <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 4px;">🎁 版本权益对比：</div>
-          <div style="color: #059669;">✅ <b>免费体验版</b>：普通单张图片文字提取、手机扫码跨屏快传、基础识别历史记录</div>
-          <div style="margin-top: 6px; color: var(--text-primary); font-weight: 600;">⭐ <b>PRO 商业版解锁以下核心能力</b>：</div>
-          <div style="padding-left: 8px;">
-            <div>• <b>方案 A 复杂表格还原</b>：智能保留跨行跨列合并单元格</div>
-            <div>• <b>Excel / Word 无损导出</b>：一键导出规整 .xlsx / .tsv / .csv / .docx，保持排版格式</div>
-            <div>• <b>多页 PDF 识别</b>：长文档一次性全速解析拼接，免除单页重复处理</div>
-            <div>• <b>AI 智能助理深度赋能</b>：错别字自动校正、中英专业互译与凭据结构化提炼</div>
-            <div>• <b>100% 离线安全</b>：全程本地处理，绝不上传商业秘密与个人数据</div>
-          </div>
-        </div>
-
-        <!-- 快速输入激活码直接激活 -->
-        <div style="background: var(--bg-main); border: 1px dashed var(--border-color); border-radius: var(--radius-sm); padding: 12px 14px;">
-          <div style="font-size: 12px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px;">
-            🔑 已购买授权卡密？在此输入 16 位激活码立即生效：
-          </div>
-          <div style="display: flex; gap: 8px; align-items: center;">
-            <input type="text" id="proModalKeyInput" placeholder="输入激活码 (年码 DALI-YYYY-... / 永久码 DALI-XXXX-...)" style="flex: 1; padding: 7px 10px; font-size: 13px; font-family: var(--font-mono); text-transform: uppercase; border: 1px solid var(--border-color); border-radius: var(--radius-sm); background: var(--bg-card); color: var(--text-primary);" />
-            <button type="button" id="proModalActivateBtn" class="primary" style="font-size: 12.5px; padding: 7px 14px; white-space: nowrap;">立即激活</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="update-modal-footer" style="padding: 12px 20px; background: rgba(0,0,0,0.02);">
-        <div style="font-size: 11.5px; color: var(--text-muted); margin-right: auto;">
-          🛡️ 正版授权 · 一码永久生效
-        </div>
-        <button type="button" id="proFeatureCancelBtn" style="font-size: 13px; padding: 7px 16px;">稍后再说</button>
-        <button type="button" id="proFeatureBuyBtn" class="primary" style="font-size: 13px; padding: 7px 18px; background: linear-gradient(135deg, #f59e0b, #d97706); border: none; font-weight: 600; box-shadow: 0 4px 12px rgba(245, 158, 11, 0.25);">🛒 获取 PRO 授权 (39元起)</button>
       </div>
     </div>
   </div>
@@ -2549,8 +2490,6 @@
         loadDesktopSharedFiles();
       } else if (targetTab === "history") {
         refreshHistoryView();
-      } else if (targetTab === "settings") {
-        refreshLicenseUI();
       }
     }
 
@@ -2559,10 +2498,6 @@
     }
 
     function sendToDocEditor(text, title = "") {
-      if (!isProActivated()) {
-        showProFeatureModal("📊 方案 A 复杂表格还原与 Excel 无损导出为 PRO 商业版专属功能，请输入激活码或立即获取授权");
-        return;
-      }
       if (!text || !text.trim()) {
         showToast("暂无可发送的文本");
         return;
@@ -3284,11 +3219,6 @@
         return;
       }
 
-      if (!isProActivated()) {
-        showProFeatureModal("📁 多图批量并发识别与合并导出为 PRO 商业版专属功能，请输入激活码或立即获取授权", () => runOcr());
-        return;
-      }
-
       state.isBatchRunning = true;
       state.isAborted = false;
       ui.runBtn.style.display = "none";
@@ -3572,10 +3502,6 @@
       });
 
       ui.sendToDocBtn?.addEventListener("click", () => {
-        if (!isProActivated()) {
-          showProFeatureModal("📊 方案 A 复杂表格还原与 Excel 无损导出为 PRO 商业版专属功能，请输入激活码或立即获取授权");
-          return;
-        }
         const text = ui.result.value;
         if (!text.trim()) {
           showToast("暂无可发送的识别文本");
@@ -3586,10 +3512,6 @@
       });
 
       ui.sendToTableBtn?.addEventListener("click", () => {
-        if (!isProActivated()) {
-          showProFeatureModal("📊 方案 A 复杂表格还原与 Excel 无损导出为 PRO 商业版专属功能，请输入激活码或立即获取授权");
-          return;
-        }
         const currentImg = state.images[state.currentIndex];
         if (!currentImg) {
           showToast("暂无可转换的图片");
@@ -3599,10 +3521,6 @@
       });
 
       ui.copyAllBatchBtn?.addEventListener("click", async () => {
-        if (!isProActivated()) {
-          showProFeatureModal("📁 多图批量并发识别与合并导出为 PRO 商业版专属功能，请输入激活码或立即获取授权");
-          return;
-        }
         const texts = state.images.filter((img) => img.status === "done").map((img) => `--- ${img.name} ---\n` + (state.docFormat === "md" ? img.mdText : (state.formatMode === "smart" ? img.formattedText : img.text)));
         if (!texts.length) {
           showToast("暂无可复制的批量识别结果");
@@ -3613,10 +3531,6 @@
       });
 
       ui.downloadBatchBtn?.addEventListener("click", () => {
-        if (!isProActivated()) {
-          showProFeatureModal("📁 多图批量并发识别与合并导出为 PRO 商业版专属功能，请输入激活码或立即获取授权");
-          return;
-        }
         const texts = state.images.filter((img) => img.status === "done").map((img) => `========================================\n文件: ${img.name}\n========================================\n` + (state.docFormat === "md" ? img.mdText : (state.formatMode === "smart" ? img.formattedText : img.text)));
         if (!texts.length) {
           showToast("暂无可导出的批量识别结果");
@@ -3740,10 +3654,6 @@
     }
 
     async function recognizePdf() {
-      if (!isProActivated()) {
-        showProFeatureModal("📑 PDF 多页批量识别为 PRO 商业版专属功能，请输入激活码或立即获取授权", () => recognizePdf());
-        return;
-      }
       if (!state.ocrReady || !state.ocr || !pdfState.file || pdfState.isRunning) return;
 
       pdfState.isRunning = true;
@@ -3926,10 +3836,6 @@
       });
 
       $("pdfSendToDocBtn")?.addEventListener("click", () => {
-        if (!isProActivated()) {
-          showProFeatureModal("📊 方案 A 复杂表格还原与 Excel 无损导出为 PRO 商业版专属功能，请输入激活码或立即获取授权");
-          return;
-        }
         const text = $("pdfResult").value;
         if (!text.trim()) {
           showToast("暂无可发送的识别文本");
@@ -4310,10 +4216,6 @@
       });
 
       $("wbSendToDocBtn")?.addEventListener("click", () => {
-        if (!isProActivated()) {
-          showProFeatureModal("📊 方案 A 复杂表格还原与 Excel 无损导出为 PRO 商业版专属功能，请输入激活码或立即获取授权");
-          return;
-        }
         const text = wbState.viewMode === "single" ? $("wbSingleEditor").value : $("wbProcessedText").value;
         if (!text.trim()) {
           showToast("暂无可发送的排版文本");
@@ -4464,479 +4366,52 @@
     }
 
     // ==========================================
-    // 8. License & Activation
+    // 8. 开源免费版：无会员、无激活、无机器码校验
     // ==========================================
-    // ==========================================
-    // 8. License & Activation  (v3: 服务端权威 + RSA 验签，激活后离线可用)
-    // ==========================================
-    //
-    // 旧版是纯本地 SHA256 自校验，而签名盐 _DK 就躺在分发包里，任何人还原出盐
-    // 就能自造无限终身码；年码到期时间也是客户端 Date.now()+365d 算的，同一个码
-    // 重复输入就能白续一年。现在唯一凭据是服务器数据库里那一行记录，本地只缓存
-    // 服务器私钥签发的令牌，客户端内置的是公钥：能验签，不能伪造。
-    const _DK = String.fromCharCode(...[110, 32, 99, 98, 12, 55, 56, 31, 28, 109, 111, 8, 34, 28, 11, 40, 43, 0, 46, 8, 47, 59, 41, 60, 22, 99, 57, 25, 99, 62, 41, 21].map((v) => v ^ 0x5a));
-    const LEGACY_LICENSE_KEYS = ["dali_license_active", "dali_license_key", "dali_license_type", "dali_license_expire"];
-    const DALI_LIC_STORE = "dali_lic_v3";
-    const DALI_LIC_V2_STORE = "dali_lic_v2";
-    const DALI_KEY_RE = /^DALI-([A-Z0-9]{4,12})-([A-F0-9]{4})-([A-F0-9]{4})$/;
-
-    // 用服务器上的 `python3 -m cli gen-keypair` 输出的 JWK 替换下面 n/e 再打包。
-    // 保持占位符原样时联网激活仍会成功，但本地无法验签，下次开机就要重新联网。
-    const DALI_LIC_PUBLIC_JWK = {
-      kty: "RSA",
-      alg: "RS256",
-      use: "sig",
-      n: "mKb6Jul68_oXvwOY9Q9bvccWf7GSNQQQ3kQF3BnpGof18RTHQszprXy6Wbn7uSrMCZ-hnX9hjIrXaunPyunWWchTE0qysjMXMgWP8EpE-auYxCM19-dmrPwTmehGFhroEAa4dj6gZdv4iXSYqpbWwwuritGpXX24CCjGBxOpvURF-dk03qZhVhf6kK81TB-eWWoWFNpaMRDgVfl6GPHOvagLiU_LlsDzYu3t6FkEasg0DusWGnrKe8IJV4EkMcNsRoJEpykef4nMaDNGs2rhLcbM_e4A3b1Ts_rS2Hpqnh7Lh59ONVMPFZFW5ZUA--0YjrNObMkx92PRnHAjDyz5fw",
-      e: "AQAB",
-    };
-
-    const HAS_SUBTLE = !!(window.crypto && window.crypto.subtle);
-
-    // 三个远程接口与授权接口共用同一前缀。联调时可在浏览器控制台覆盖：
-    // localStorage.setItem("dali_api_base","http://127.0.0.1:8000")
+    // 本项目已彻底移除商业授权体系：不再有激活码、机器码指纹、会员等级、
+    // 试用期限、设备绑定或任何功能拦截。所有能力对所有用户无条件开放，
+    // 客户端只保留更新检查与反馈所需的公共接口前缀。
     const DALI_API_BASE = (localStorage.getItem("dali_api_base") || "https://api.daliocr.cn").replace(/\/+$/, "");
 
-    async function sha256Browser(str) {
-      if (!HAS_SUBTLE) return "";
-      try {
-        const buf = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
-        return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("").toUpperCase();
-      } catch (_) {
-        return "";
-      }
+    // 旧版本写入过的授权/机器码缓存，升级后统一清理，避免历史数据残留。
+    const LEGACY_LICENSE_KEYS = [
+      "dali_license_active",
+      "dali_license_key",
+      "dali_license_type",
+      "dali_license_expire",
+      "dali_lic_v3",
+      "dali_lic_v2",
+      "dali_machine_id",
+      "dali_machine_fallback",
+    ];
+
+    function clearLegacyLicenseStorage() {
+      LEGACY_LICENSE_KEYS.forEach((k) => {
+        try { localStorage.removeItem(k); } catch (_) {}
+      });
     }
 
-    function b64uToBytes(b64u) {
-      const s = b64u.replace(/-/g, "+").replace(/_/g, "/");
-      const pad = s + "=".repeat((4 - (s.length % 4)) % 4);
-      const bin = atob(pad);
-      const out = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
-      return out;
-    }
-
-    function normalizeKeyInput(raw) {
-      const flat = String(raw || "").trim().toUpperCase().replace(/[\s　-]/g, "");
-      const m = flat.match(/^DALI([A-Z0-9]{4,12})([A-F0-9]{4})([A-F0-9]{4})$/);
-      if (m) return `DALI-${m[1]}-${m[2]}-${m[3]}`;
-      return flat;
-    }
-
-    // 只做输入预过滤，不是授权判定。网络不可用或没有 WebCrypto 时直接放行到服务器。
-    async function verifyOfflineLicenseKey(inputKey) {
-      if (!inputKey) return { valid: false, reason: "请输入激活码" };
-      const key = normalizeKeyInput(inputKey);
-      const match = DALI_KEY_RE.exec(key);
-      if (!match) {
-        return { valid: false, reason: "激活码格式错误，标准格式为 DALI-XXXX-XXXX-XXXX" };
-      }
-      if (!HAS_SUBTLE) return { valid: true, key, type: match[1].startsWith("Y") ? "annual" : "lifetime" };
-      const hash = await sha256Browser(`DALI-${match[1]}::${_DK}`);
-      if (!hash) return { valid: true, key, type: match[1].startsWith("Y") ? "annual" : "lifetime" };
-      if (match[2] + match[3] !== hash.slice(0, 8)) {
-        return { valid: false, reason: "激活码无效，请核对无误后重试" };
-      }
-      return { valid: true, key, type: match[1].startsWith("Y") ? "annual" : "lifetime" };
-    }
-
-    // isProActivated() 被十几处同步门控调用，所以验签结果缓存在这里，
-    // 由开机加载与心跳刷新，不在门控路径上做异步等待。
-    let licState = null;
-    let machineIdCache = null;
-
-    function licSaveToken(token) {
-      localStorage.setItem(DALI_LIC_STORE, token);
-    }
-
-    function licClearAll() {
-      localStorage.removeItem(DALI_LIC_STORE);
-      localStorage.removeItem(DALI_LIC_V2_STORE);
-      LEGACY_LICENSE_KEYS.forEach((k) => localStorage.removeItem(k));
-    }
-
-    async function verifyLicenseSignature(token) {
-      if (!HAS_SUBTLE || !token) return null;
-      const parts = String(token).split(".");
-      if (parts.length !== 2) return null;
-      let payload;
-      try {
-        payload = JSON.parse(new TextDecoder().decode(b64uToBytes(parts[0])));
-      } catch (_) {
-        return null;
-      }
-      if (!payload || payload.ver !== "v3" || payload.iss !== "daliocr") return null;
-      try {
-        const jwk = DALI_LIC_PUBLIC_JWK;
-        if (!jwk.n || jwk.n.indexOf("PASTE_") === 0) return null;
-        const key = await window.crypto.subtle.importKey(
-          "jwk",
-          { kty: "RSA", n: jwk.n, e: jwk.e, alg: "RS256", ext: true },
-          { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" },
-          false,
-          ["verify"]
-        );
-        const ok = await window.crypto.subtle.verify(
-          "RSASSA-PKCS1-v1_5",
-          key,
-          b64uToBytes(parts[1]),
-          b64uToBytes(parts[0])
-        );
-        return ok ? payload : null;
-      } catch (_) {
-        return null;
-      }
-    }
-
-    function licStateFromPayload(payload) {
-      return {
-        key: payload.key,
-        type: payload.type,
-        expire: payload.exp || 0,
-        expired: payload.type === "annual" && (payload.exp || 0) > 0 && Date.now() > payload.exp,
-        verified: true,
-      };
-    }
-
-    // 激活那一刻联网验一次，之后凭服务器签发的令牌长期离线使用。
-    // 年码按令牌里的 exp 到点失效；永久码 exp=0，永不过期。
+    // 免费开源版恒为已解锁状态，保留该函数以兼容历史调用点。
     function isProActivated() {
-      const st = licState;
-      return !!(st && st.verified && !st.expired);
+      return true;
     }
 
-    async function getMachineId() {
-      if (machineIdCache) return machineIdCache;
-      const cached = localStorage.getItem("dali_machine_id");
-      let raw = "";
-      try {
-        const t = window.__TAURI__;
-        if (t && t.core && typeof t.core.invoke === "function") {
-          raw = String(await t.core.invoke("get_machine_id") || "");
-        } else if (t && typeof t.invoke === "function") {
-          raw = String(await t.invoke("get_machine_id") || "");
-        }
-      } catch (_) {
-        raw = "";
-      }
-      if (!raw && cached) {
-        machineIdCache = cached;
-        return machineIdCache;
-      }
-      if (!raw) {
-        // 拿不到硬件标识时退化为本地持久化随机 ID，至少保证同一设备前后一致
-        raw = localStorage.getItem("dali_machine_fallback") || "";
-        if (!raw) {
-          raw = "fb-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 12);
-          localStorage.setItem("dali_machine_fallback", raw);
-        }
-      }
-      const hash = await sha256Browser(`DALI-MID::${raw}`);
-      machineIdCache = (hash || raw).toLowerCase();
-      localStorage.setItem("dali_machine_id", machineIdCache);
-      return machineIdCache;
+    // 兼容旧版内嵌编辑器（editor/index.html）可能残留的拦截调用：直接放行。
+    function showProFeatureModal(_msg, callback) {
+      if (typeof callback === "function") callback();
     }
 
-    async function apiPostLicense(path, body, timeoutMs) {
-      const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), timeoutMs || 15000);
-      try {
-        const payload = Object.assign(
-          { machine_id: await getMachineId(), version: APP_VERSION },
-          body || {}
-        );
-        const res = await fetch(DALI_API_BASE + path, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-          signal: ctrl.signal,
-          cache: "no-store",
-        });
-        return await res.json();
-      } finally {
-        clearTimeout(timer);
-      }
-    }
-
-    async function activateLicense(inputKey) {
-      const pre = await verifyOfflineLicenseKey(inputKey);
-      if (!pre.valid) return { ok: false, reason: pre.reason };
-
-      let json;
-      try {
-        json = await apiPostLicense("/api/license/activate", { key: pre.key });
-      } catch (_) {
-        return { ok: false, offline: true, reason: "无法连接授权服务器，请检查网络后重试" };
-      }
-
-      if (json && json.code === 0 && json.data && json.data.token) {
-        const payload = await verifyLicenseSignature(json.data.token);
-        if (!payload) {
-          return { ok: false, reason: "授权响应校验失败，请确认客户端为最新版本后重试" };
-        }
-        licSaveToken(json.data.token);
-        licState = licStateFromPayload(payload);
-        await refreshLicenseUI();
-        return { ok: true, type: payload.type, msg: json.msg };
-      }
-
-      return { ok: false, code: json && json.code, reason: (json && json.msg) || "激活失败，请稍后重试" };
-    }
-
-    async function deactivateLicense() {
-      const st = licState;
-      if (!st || !st.key) {
-        licClearAll();
-        licState = null;
-        await refreshLicenseUI();
-        return;
-      }
-      let json;
-      try {
-        json = await apiPostLicense("/api/license/deactivate", { key: st.key });
-      } catch (_) {
-        showToast("解除绑定需要联网，请连接网络后再试");
-        return;
-      }
-      if (!json || json.code !== 0) {
-        if (json && json.code === 4109) {
-          showToast("该激活码当前没有绑定设备，已清除本机授权记录");
-        } else {
-          showToast((json && json.msg) || "解除失败，请稍后重试");
-          return;
-        }
-      } else {
-        showToast(json.msg || "已解除本机绑定");
-      }
-      licClearAll();
-      licState = null;
-      const input = $("licenseKeyInput");
-      if (input) {
-        input.value = "";
-        input.disabled = false;
-      }
-      await refreshLicenseUI();
-    }
-
-    // 旧版本地授权 (v2) 升级到联网激活。v2 的签名盐在包里，继续承认它就等于
-    // 白做这次改造，所以只借它取出用户当初输入的卡密，重新走一次服务器激活。
-    async function migrateLegacyLicense() {
-      const v2 = localStorage.getItem(DALI_LIC_V2_STORE);
-      if (!v2) return;
-      const key = (v2.slice(0, v2.indexOf(".")).split("|")[3] || "").trim();
-      if (!DALI_KEY_RE.test(normalizeKeyInput(key))) {
-        licClearAll();
-        return;
-      }
-      const res = await activateLicense(key);
-      if (!res.ok) {
-        licClearAll();
-        licState = null;
-        showToast(res.reason || "旧版授权需联网迁移，请重新输入激活码");
-      } else {
-        localStorage.removeItem(DALI_LIC_V2_STORE);
-        showToast("旧版本地授权已升级为联网授权，感谢支持");
-      }
-    }
-
-    async function initLicenseState() {
-      const raw = localStorage.getItem(DALI_LIC_STORE);
-      if (raw) {
-        const payload = await verifyLicenseSignature(raw);
-        licState = payload ? licStateFromPayload(payload) : null;
-        if (!payload) licClearAll();
-      } else {
-        await migrateLegacyLicense();
-      }
-      await refreshLicenseUI();
-    }
-
-    async function refreshLicenseUI() {
-      const tagEl = $("licenseStatusTag");
-      const badgeEl = $("brandProBadge");
-      const subTextEl = $("brandSubText");
-      const typeLabel = $("licenseTypeLabel");
-      const activateBtn = $("licenseActivateBtn");
-      const deactivateBtn = $("licenseDeactivateBtn");
-      const keyInput = $("licenseKeyInput");
-
-      const st = licState;
-      const activated = isProActivated();
-
-      const setFreeUi = (subText, typeText, tagText) => {
-        if (tagEl) {
-          tagEl.className = "license-status-tag trial";
-          tagEl.style.background = "linear-gradient(135deg, #ef4444, #b91c1c)";
-          tagEl.textContent = tagText;
-        }
-        if (badgeEl) {
-          badgeEl.textContent = "免费版";
-          badgeEl.style.background = "linear-gradient(135deg, #64748b, #475569)";
-        }
-        if (subTextEl) subTextEl.textContent = subText;
-        if (typeLabel) typeLabel.textContent = typeText;
-        if (activateBtn) activateBtn.style.display = "inline-flex";
-        if (deactivateBtn) deactivateBtn.style.display = "none";
-        if (keyInput) {
-          keyInput.value = "";
-          keyInput.disabled = false;
-        }
-      };
-
-      if (activated && st.type === "annual") {
-        const dateStr = new Date(st.expire).toLocaleDateString("zh-CN", { year: "numeric", month: "2-digit", day: "2-digit" });
-        if (tagEl) {
-          tagEl.className = "license-status-tag active";
-          tagEl.style.background = "linear-gradient(135deg, #10b981, #059669)";
-          tagEl.textContent = `🟢 PRO 一年尝鲜版 (至 ${dateStr})`;
-        }
-        if (badgeEl) {
-          badgeEl.textContent = "PRO 尝鲜版";
-          badgeEl.style.background = "linear-gradient(135deg, #10b981, #059669)";
-        }
-        if (subTextEl) subTextEl.textContent = `1 年期商业授权 (至 ${dateStr})`;
-        if (typeLabel) typeLabel.textContent = `1 年期商业授权 (有效期至 ${dateStr})`;
-        if (activateBtn) activateBtn.style.display = "none";
-        if (deactivateBtn) deactivateBtn.style.display = "inline-flex";
-        if (keyInput) {
-          keyInput.value = DALI_KEY_RE.test(st.key || "") ? st.key : "已激活商业授权";
-          keyInput.disabled = true;
-        }
-      } else if (activated) {
-        if (tagEl) {
-          tagEl.className = "license-status-tag active";
-          tagEl.style.background = "";
-          tagEl.textContent = "🟢 PRO 终身版已激活";
-        }
-        if (badgeEl) {
-          badgeEl.textContent = "PRO 终身版";
-          badgeEl.style.background = "linear-gradient(135deg, #f59e0b, #d97706)";
-        }
-        if (subTextEl) subTextEl.textContent = "终身商业授权 · 尊享专业版";
-        if (typeLabel) typeLabel.textContent = "永久买断制终身商业授权 (尊享版)";
-        if (activateBtn) activateBtn.style.display = "none";
-        if (deactivateBtn) deactivateBtn.style.display = "inline-flex";
-        if (keyInput) {
-          keyInput.value = DALI_KEY_RE.test(st.key || "") ? st.key : "已激活商业授权";
-          keyInput.disabled = true;
-        }
-      } else if (st && st.expired) {
-        const dateStr = new Date(st.expire).toLocaleDateString("zh-CN", { year: "numeric", month: "2-digit", day: "2-digit" });
-        setFreeUi(
-          "年度尝鲜授权已到期，请续费",
-          "授权已过期 (输入新卡密即可立即续期)",
-          `🔴 尝鲜授权已到期 (已于 ${dateStr} 截止)`
-        );
-      } else {
-        setFreeUi(
-          "免费体验基础文字提取",
-          "普通单图/跨屏快传/历史免费 · 复杂表格与导出需 PRO",
-          "🟡 免费体验版 (未激活 PRO)"
-        );
-      }
-    }
-
-    let pendingProAction = null;
-
-    function showProFeatureModal(customMsg = "", callback = null) {
-      pendingProAction = callback;
-      const overlay = $("proFeatureModalOverlay");
-      if (!overlay) return;
-      const noticeEl = $("proModalCustomNotice");
-      if (noticeEl) {
-        noticeEl.textContent = customMsg || "📊 方案 A 复杂表格还原与 Excel 无损导出为 PRO 商业版专属功能，请输入激活码或立即获取授权";
-      }
-      const keyInput = $("proModalKeyInput");
-      if (keyInput) keyInput.value = "";
-      overlay.classList.add("show");
-    }
-
-    function hideProFeatureModal() {
-      const overlay = $("proFeatureModalOverlay");
-      if (overlay) overlay.classList.remove("show");
-      pendingProAction = null;
+    function initLicenseEvents() {
+      clearLegacyLicenseStorage();
     }
 
     window.isProActivated = isProActivated;
     window.showProFeatureModal = showProFeatureModal;
-    window.hideProFeatureModal = hideProFeatureModal;
-
-    function initProModalEvents() {
-      $("proFeatureCloseBtn")?.addEventListener("click", hideProFeatureModal);
-      $("proFeatureCancelBtn")?.addEventListener("click", hideProFeatureModal);
-      $("proFeatureBuyBtn")?.addEventListener("click", () => {
-        openExternalLink("https://daliocr.cn/#pricing");
-      });
-      $("proFeatureModalOverlay")?.addEventListener("click", (e) => {
-        if (e.target === $("proFeatureModalOverlay")) hideProFeatureModal();
-      });
-
-      async function handleModalActivation() {
-        const input = ($("proModalKeyInput")?.value || "").trim();
-        if (!input) {
-          showToast("请输入 PRO 激活码");
-          return;
-        }
-        const btn = $("proModalActivateBtn");
-        if (btn) btn.disabled = true;
-        const result = await activateLicense(input);
-        if (btn) btn.disabled = false;
-        if (!result.ok) {
-          showToast(result.reason || "激活失败，请核对后重试");
-          return;
-        }
-        const resume = pendingProAction;
-        hideProFeatureModal();
-        showToast(`🎉 ${result.msg || "激活成功"}`);
-        if (typeof resume === "function") resume();
-      }
-
-      $("proModalActivateBtn")?.addEventListener("click", handleModalActivation);
-      $("proModalKeyInput")?.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") handleModalActivation();
-      });
-    }
-
-    function initLicenseEvents() {
-      LEGACY_LICENSE_KEYS.forEach((k) => localStorage.removeItem(k));
-      initProModalEvents();
-      // 首屏先按未激活渲染，验签与联网状态回来后自动刷新
-      refreshLicenseUI();
-      initLicenseState();
-
-      $("licenseActivateBtn")?.addEventListener("click", async () => {
-        const input = ($("licenseKeyInput")?.value || "").trim();
-        if (!input) {
-          showToast("请输入 PRO 激活码");
-          return;
-        }
-        const btn = $("licenseActivateBtn");
-        btn.disabled = true;
-        const result = await activateLicense(input);
-        btn.disabled = false;
-        if (result.ok) {
-          showToast(`🎉 ${result.msg || "激活成功"}`);
-        } else {
-          showToast(result.reason || "激活码无效，请核对后重试");
-        }
-      });
-
-      $("licenseDeactivateBtn")?.addEventListener("click", () => {
-        if (
-          confirm(
-            "确定要解除当前设备的 PRO 商业授权激活状态吗？\n" +
-              "解除后本机回到免费体验版，该激活码可在另一台设备重新激活（到期时间不会重新计算）。\n" +
-              "换机需要联网。"
-          )
-        ) {
-          deactivateLicense();
-        }
-      });
-    }
 
     // ==========================================
     // 8.5 Online Update Check Engine
     // ==========================================
-    const APP_VERSION = "0.0.1";
+    const APP_VERSION = "0.1.0";
     const UPDATE_API_ENDPOINT = `${DALI_API_BASE}/update`;
     let isForceUpdateActive = false;
 
@@ -5209,9 +4684,7 @@
             content: content,
             version: APP_VERSION,
             platform: platform,
-            arch: arch,
-            license_key: (licState && licState.key) || "",
-            machine_id: (await getMachineId()) || ""
+            arch: arch
           })
         });
 
@@ -6029,10 +5502,6 @@
     const acceptTableImage = acceptTableFile;
 
     async function runTableOcr() {
-      if (!isProActivated()) {
-        showProFeatureModal("📊 方案 A 复杂表格还原与 Excel 无损导出为 PRO 商业版专属功能，请输入激活码或立即获取授权", () => runTableOcr());
-        return;
-      }
       if (!state.ocrReady || !state.ocr || !tableState.file || tableState.isRunning) return;
       tableState.isRunning = true;
       tableState.isAborted = false;
@@ -6195,10 +5664,6 @@
 
       $("tableSnipBtn")?.addEventListener("click", startSnip);
       $("tableRunBtn")?.addEventListener("click", () => {
-        if (!isProActivated()) {
-          showProFeatureModal("📊 方案 A 复杂表格还原与 Excel 无损导出为 PRO 商业版专属功能，请输入激活码或立即获取授权", () => runTableOcr());
-          return;
-        }
         runTableOcr();
       });
       $("tableStopBtn")?.addEventListener("click", () => {
@@ -6213,10 +5678,6 @@
       });
 
       $("tableCopyTsvBtn")?.addEventListener("click", async () => {
-        if (!isProActivated()) {
-          showProFeatureModal("📊 方案 A 复杂表格还原与 Excel 无损导出为 PRO 商业版专属功能，请输入激活码或立即获取授权");
-          return;
-        }
         const tsv = getTableAsTsv();
         if (!tsv) return;
         await copyText(tsv);
@@ -6224,10 +5685,6 @@
       });
 
       $("tableDownloadCsvBtn")?.addEventListener("click", () => {
-        if (!isProActivated()) {
-          showProFeatureModal("📊 方案 A 复杂表格还原与 Excel 无损导出为 PRO 商业版专属功能，请输入激活码或立即获取授权");
-          return;
-        }
         const csv = getTableAsCsv();
         if (!csv) return;
         const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
@@ -6239,10 +5696,6 @@
       });
 
       $("tableSendToConnectBtn")?.addEventListener("click", () => {
-        if (!isProActivated()) {
-          showProFeatureModal("📊 方案 A 复杂表格还原与 Excel 无损导出为 PRO 商业版专属功能，请输入激活码或立即获取授权");
-          return;
-        }
         const csv = getTableAsCsv();
         if (!csv) return;
         const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
@@ -6251,10 +5704,6 @@
       });
 
       $("tableCopySchemeABtn")?.addEventListener("click", async () => {
-        if (!isProActivated()) {
-          showProFeatureModal("📊 方案 A 复杂表格还原与 Excel 无损导出为 PRO 商业版专属功能，请输入激活码或立即获取授权");
-          return;
-        }
         const md = getTableAsSchemeA();
         if (!md) return;
         await copyText(md);
@@ -6262,10 +5711,6 @@
       });
 
       $("tableCopyMdBtn")?.addEventListener("click", async () => {
-        if (!isProActivated()) {
-          showProFeatureModal("📊 方案 A 复杂表格还原与 Excel 无损导出为 PRO 商业版专属功能，请输入激活码或立即获取授权");
-          return;
-        }
         const md = getTableAsMarkdown();
         if (!md) return;
         await copyText(md);
@@ -6273,20 +5718,12 @@
       });
 
       $("tableSendToDocBtn")?.addEventListener("click", () => {
-        if (!isProActivated()) {
-          showProFeatureModal("📊 方案 A 复杂表格还原与 Excel 无损导出为 PRO 商业版专属功能，请输入激活码或立即获取授权");
-          return;
-        }
         const md = getTableAsSchemeA();
         if (!md) return;
         sendToDocEditor(md, tableState.fileName || "表格数据");
       });
 
       $("tableSendToAiBtn")?.addEventListener("click", () => {
-        if (!isProActivated()) {
-          showProFeatureModal("📊 方案 A 复杂表格还原与 Excel 无损导出为 PRO 商业版专属功能，请输入激活码或立即获取授权");
-          return;
-        }
         const md = getTableAsSchemeA();
         if (!md) return;
         sendToAiAssistant(md, "invoice");
@@ -6356,10 +5793,6 @@
     }
 
     async function runAiTask(taskType = "proofread") {
-      if (!isProActivated()) {
-        showProFeatureModal("🤖 AI 智能助理深度校对与结构化提取为 PRO 商业版专属功能，请输入激活码或立即获取授权", () => runAiTask(taskType));
-        return;
-      }
       const inputText = ($("aiInputText")?.value || "").trim();
       if (!inputText) {
         showToast("请先在左侧输入或从 OCR 导入待处理文本");
@@ -6510,10 +5943,6 @@
       });
 
       $("aiSendToDocBtn")?.addEventListener("click", () => {
-        if (!isProActivated()) {
-          showProFeatureModal("📊 方案 A 复杂表格还原与 Excel 无损导出为 PRO 商业版专属功能，请输入激活码或立即获取授权");
-          return;
-        }
         const text = $("aiOutputBox").textContent;
         if (!text || text.includes("❌ AI 处理出错")) return;
         sendToDocEditor(text, "AI润色成稿");

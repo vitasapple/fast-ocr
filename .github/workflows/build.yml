@@ -97,6 +97,47 @@ jobs:
           VERSION=$(node -p "require('./src-tauri/tauri.conf.json').version")
           echo "version=$VERSION" >> $GITHUB_OUTPUT
           echo "tag_name=v$VERSION" >> $GITHUB_OUTPUT
+          echo "打包版本: $VERSION"
+
+      - name: Verify packaged assets are complete
+        run: |
+          set -euo pipefail
+          SRC=src
+          missing=0
+          require() {
+            if [ ! -e "$1" ]; then
+              echo "缺少打包必需文件: $1"
+              missing=1
+            fi
+          }
+          # 前端入口与静态资源
+          require "$SRC/index.html"
+          require "$SRC/pdf.html"
+          require "$SRC/mobile.html"
+          require "$SRC/logo.png"
+          require "$SRC/editor/index.html"
+          require "$SRC/editor/i18n.js"
+          require "$SRC/vendor/qrcode.min.js"
+          require "$SRC/vendor/pdf.mjs"
+          require "$SRC/vendor/pdf.worker.mjs"
+          require "$SRC/npm2/onnxruntime-web@1.26.0/dist/ort-wasm-simd-threaded.wasm"
+          require "$SRC/npm2/@paddleocr/paddleocr-js@0.4.2/+esm"
+          require "$SRC/npm2/@techstark/opencv-js@4.10.0-release.1/+esm"
+          # 离线 OCR 模型（缺失会导致识别功能不可用）
+          for m in "$SRC"/models/*.tar; do
+            [ -e "$m" ] || { echo "缺少 OCR 模型文件"; missing=1; }
+          done
+          model_count=$(find "$SRC/models" -name '*.tar' -type f | wc -l | tr -d ' ')
+          echo "OCR 模型文件数量: $model_count"
+          if [ "$model_count" -lt 6 ]; then
+            echo "OCR 模型数量不足（期望 6 个）"
+            missing=1
+          fi
+          if [ "$missing" -ne 0 ]; then
+            echo "打包资源校验失败，已中止发布"
+            exit 1
+          fi
+          echo "打包资源校验通过"
 
       - name: Download all build artifacts
         uses: actions/download-artifact@v4
@@ -107,75 +148,7 @@ jobs:
       - name: List downloaded release assets
         run: ls -la release-assets/
 
-      - name: Auto-clean all old releases, assets and previous run records
-        uses: actions/github-script@v7
-        env:
-          TAG_NAME: ${{ steps.app-version.outputs.tag_name }}
-        with:
-          script: |
-            const currentTag = process.env.TAG_NAME;
-            // 1. Delete old releases and their assets
-            try {
-              const releases = await github.rest.repos.listReleases({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                per_page: 50
-              });
-              for (const rel of releases.data) {
-                console.log(`Processing release ${rel.tag_name} (id: ${rel.id})...`);
-                for (const asset of rel.assets) {
-                  console.log(`Deleting asset: ${asset.name} (id: ${asset.id})`);
-                  try {
-                    await github.rest.repos.deleteReleaseAsset({
-                      owner: context.repo.owner,
-                      repo: context.repo.repo,
-                      asset_id: asset.id
-                    });
-                  } catch (e) {
-                    console.log('Asset delete error:', e.message);
-                  }
-                }
-                try {
-                  await github.rest.repos.deleteRelease({
-                    owner: context.repo.owner,
-                    repo: context.repo.repo,
-                    release_id: rel.id
-                  });
-                  console.log(`Deleted release ${rel.tag_name}`);
-                } catch (e) {
-                  console.log('Release delete error:', e.message);
-                }
-              }
-            } catch (err) {
-              console.log('Error listing releases:', err.message);
-            }
-
-            // 2. Delete old completed workflow runs
-            try {
-              const runs = await github.rest.actions.listWorkflowRunsForRepo({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                per_page: 50
-              });
-              for (const r of runs.data.workflow_runs) {
-                if (r.id !== context.runId && r.status === 'completed') {
-                  console.log(`Deleting old workflow run #${r.run_number} (${r.id})`);
-                  try {
-                    await github.rest.actions.deleteWorkflowRun({
-                      owner: context.repo.owner,
-                      repo: context.repo.repo,
-                      run_id: r.id
-                    });
-                  } catch (e) {
-                    console.log('Run delete error:', e.message);
-                  }
-                }
-              }
-            } catch (err) {
-              console.log('Error listing workflow runs:', err.message);
-            }
-
-      - name: Publish Fresh Clean Release
+      - name: Publish Release Assets
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.app-version.outputs.tag_name }}

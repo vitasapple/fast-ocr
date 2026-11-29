@@ -9,7 +9,6 @@
  *   - GET  /notice          远程运营公告与紧急通知接口 (活动横幅、突发故障通告、社群通知)
  *   - POST /feedback        用户意见与异常崩溃上报接口 (支持自动推送微信/飞书/企微机器人)
  *   - GET  /admin           开发者专属管理看板 (在线直接查看所有用户意见与报错，带密码保护)
- *   - POST /pay/webhook     面包多/爱发电等支付平台自动发货回调预留钩子
  */
 
 // ============================================================================
@@ -135,8 +134,7 @@ const handlers = {
         "GET /update": "版本检查与客户端升级通知",
         "GET /notice": "远程运营公告与突发维护通知",
         "POST /feedback": "用户问题与日志反馈上报",
-        "GET /admin?key=xxx": "开发者在线管理看板 (查看用户反馈)",
-        "POST /pay/webhook": "支付平台自动发卡回调预留"
+        "GET /admin?key=xxx": "开发者在线管理看板 (查看用户反馈)"
       },
       time: new Date().toISOString()
     });
@@ -471,16 +469,6 @@ const handlers = {
     return Response.redirect(`${url.origin}/admin?key=${providedKey}`, 302);
   },
 
-  // 6. 支付平台自动发卡/回调预留
-  async handlePayWebhook(request, url, env) {
-    try {
-      const payload = await request.json();
-      console.log("收到支付平台 Webhook 回调通知:", payload);
-      return jsonResponse({ code: 0, msg: "webhook received", status: "success" });
-    } catch (_) {
-      return jsonResponse({ code: 4000, msg: "invalid payload" }, 400);
-    }
-  }
 };
 
 function escapeHtml(str) {
@@ -531,9 +519,6 @@ export default {
       }
       if (pathname === "/admin/delete") {
         return await handlers.handleAdminDelete(request, url, env);
-      }
-      if (pathname === "/pay/webhook" || pathname === "/api/pay/webhook") {
-        return await handlers.handlePayWebhook(request, url, env);
       }
 
       return jsonResponse({
